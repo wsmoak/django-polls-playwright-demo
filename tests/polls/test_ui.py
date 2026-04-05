@@ -20,3 +20,15 @@ def test_polls_index_page_with_default_question(polls_page):
     polls_page.navigate()
 
     expect(polls_page.page.get_by_text(q.question_text)).to_be_visible()
+
+
+def test_polls_index_page_with_multiple_questions(polls_page):
+    q1 = QuestionFactory(question_text="What is your favorite color?")
+    q2 = QuestionFactory(question_text="What is your favorite food?")
+    q3 = QuestionFactory(question_text="What is your favorite movie?")
+
+    polls_page.navigate()
+
+    expect(polls_page.page.get_by_text(q1.question_text)).to_be_visible()
+    expect(polls_page.page.get_by_text(q2.question_text)).to_be_visible()
+    expect(polls_page.page.get_by_text(q3.question_text)).to_be_visible()
