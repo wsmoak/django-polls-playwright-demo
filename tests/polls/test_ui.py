@@ -20,3 +20,12 @@ def test_polls_index_page_with_default_question(polls_page):
     polls_page.navigate()
 
     expect(polls_page.page.get_by_text(q.question_text)).to_be_visible()
+
+
+def test_question_detail_page_displays_published_date(polls_page):
+    q = QuestionFactory()
+
+    polls_page.navigate_to_detail(q.pk)
+
+    expected_date = q.pub_date.strftime("%B %-d, %Y")
+    expect(polls_page.page.get_by_text(f"Published: {expected_date}")).to_be_visible()
