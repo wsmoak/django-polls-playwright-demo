@@ -20,3 +20,14 @@ def test_polls_index_page_with_default_question(polls_page):
     polls_page.navigate()
 
     expect(polls_page.page.get_by_text(q.question_text)).to_be_visible()
+
+
+def test_polls_index_page_with_five_questions(polls_page):
+    questions = [QuestionFactory() for _ in range(5)]
+
+    polls_page.navigate()
+
+    for q in questions:
+        expect(polls_page.page.get_by_text(q.question_text)).to_be_visible()
+
+    expect(polls_page.page.locator("li")).to_have_count(5)
