@@ -79,7 +79,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": "django_polls_playwright_demo",
         "USER": "demo_app_user",
-        "PASSWORD": "supsersecret",
+        "PASSWORD": "supersecret",
         "HOST": "127.0.0.1",
         "PORT": "5432",
     }
