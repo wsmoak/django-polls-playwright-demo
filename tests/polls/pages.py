@@ -10,3 +10,6 @@ class PollsPage:
 
     def navigate(self):
         self.page.goto(self.url)
+
+    def navigate_to_detail(self, question_id):
+        self.page.goto(self.url + "/" + str(question_id) + "/")
