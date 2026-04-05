@@ -9,5 +9,5 @@ class QuestionFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = models.Question
 
-    question_text = 'What is your favorite color?'
-    pub_date = timezone.now()
+    question_text = factory.Sequence(lambda n: f"Question {n}?")
+    pub_date = factory.LazyFunction(timezone.now)
